@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원데이 클래스 · 유혁상 | AI로 무엇을 할 수 있는가</title>
+<meta name="description" content="일반 회사원과 예술가를 위한 원데이 클래스. 오늘의 AI 용어 여섯 개, 우유 한 팩에서 시작하는 프롬프트의 기준. 강사 유혁상.">
+<meta property="og:title" content="AI를 가르치지 않는다. AI로 무엇을 할 수 있는지를 가르친다.">
+<meta property="og:description" content="일반 회사원과 예술가를 위한 원데이 클래스 — AI 용어, 그리고 '정확히' 요청하는 법.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./images/instructor-campus.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efe9df;
+    --card:#fffdf9;
+    --ink:#15120e;
+    --ink-soft:#4a443b;
+    --muted:#8b8276;
+    --line:#ddd4c6;
+    --line-soft:#e8e1d5;
+    --accent:#c8451d;
+    --accent-soft:#f6e2d8;
+    --blue:#1f5cbb;
+    --blue-soft:#eaf0fa;
+    --night:#15120e;
+    --night-text:#efe9df;
+    --radius:20px;
+    --maxw:1180px;
+    --pad:clamp(20px,5vw,64px);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;line-height:1.22;letter-spacing:-.035em;font-weight:800}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent);display:inline-block}
+  .eyebrow--night{color:#a99f8f}
+  .eyebrow--night::before{background:var(--accent)}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,243,236,.82);
+    backdrop-filter:saturate(1.4) blur(14px);
+    -webkit-backdrop-filter:saturate(1.4) blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav__in{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    height:62px;
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+  .brand b{font-size:16px;letter-spacing:-.02em;font-weight:800}
+  .brand span{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  .nav__links{display:flex;gap:26px;font-size:14px}
+  .nav__links a{text-decoration:none;color:var(--ink-soft);position:relative;padding:4px 0}
+  .nav__links a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);
+    transition:right .25s ease;
+  }
+  .nav__links a:hover::after{right:0}
+  @media(max-width:720px){.nav__links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:clamp(44px,6vw,86px) 0 clamp(44px,5vw,76px);
+    background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(31,92,187,.07), transparent 60%),
+      radial-gradient(700px 420px at 0% 20%, rgba(200,69,29,.06), transparent 60%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero h1{
+    font-size:clamp(1.85rem,4.35vw,3.5rem);
+    line-height:1.2;letter-spacing:-.045em;font-weight:800;
+    margin:22px 0 0;max-width:20em;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(transparent 66%, var(--accent-soft) 66%);
+    padding:0 .04em;
+  }
+  .hero__row{
+    display:grid;grid-template-columns:1.06fr 1fr 1fr;
+    gap:clamp(16px,2.2vw,30px);align-items:stretch;
+    margin-top:clamp(26px,3.4vw,44px);
+    padding-top:clamp(24px,3vw,34px);
+    border-top:1px solid var(--line);
+  }
+  .hero__aside{display:flex;flex-direction:column}
+  .hero__index{margin-top:auto;padding-top:26px}
+  .hero__index a{
+    display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:baseline;
+    padding:11px 0;border-top:1px solid var(--line-soft);
+    text-decoration:none;font-size:13.5px;color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .hero__index a:hover{color:var(--accent)}
+  .hero__index span{font-size:10.5px;letter-spacing:.1em;color:var(--accent);font-weight:700}
+  .hero__index .t{font-size:13.5px;color:var(--ink-soft);letter-spacing:-.01em;line-height:1.45}
+  .hero__index b{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .hero__index .t i{font-style:normal;font-size:12px;color:var(--muted)}
+  .hero .lead{
+    font-size:clamp(15px,1.4vw,16.5px);color:var(--ink-soft);line-height:1.8;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+  .chips li{
+    font-size:12.5px;letter-spacing:.02em;color:var(--ink-soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    background:rgba(255,253,249,.6);
+  }
+  .chips li b{font-weight:700;color:var(--ink)}
+  .chips li.accent{border-color:#e6c3b4;background:var(--accent-soft);color:#7a2a11}
+
+  .shot{margin:0}
+  .shot__frame{
+    background:#fff;padding:8px 8px 0;border:1px solid var(--line);
+    border-radius:6px;box-shadow:0 18px 40px -28px rgba(30,22,10,.5);
+  }
+  .shot img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;filter:saturate(.96) contrast(1.02)}
+  .shot figcaption{
+    font-size:11px;line-height:1.55;color:var(--muted);margin-top:10px;
+    letter-spacing:.01em;
+  }
+  @media(max-width:860px){
+    .hero__row{grid-template-columns:1fr 1fr}
+    .hero__aside{grid-column:1 / -1;margin-bottom:8px}
+  }
+
+  /* ---------- stats ---------- */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,253,249,.45)}
+  .stats__grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:28px 22px 26px;border-left:1px solid var(--line-soft)}
+  .stat:first-child{border-left:0;padding-left:0}
+  .stat b{display:block;font-size:clamp(1.6rem,3.2vw,2.5rem);letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
+  .stat b .u{display:inline;font-size:.46em;color:var(--accent);font-weight:800;letter-spacing:-.01em;margin:0 0 0 .14em;vertical-align:.06em}
+  .stat span{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+  @media(max-width:720px){
+    .stats__grid{grid-template-columns:repeat(2,1fr)}
+    .stat{border-left:0;border-top:1px solid var(--line-soft);padding:20px 0}
+    .stat:nth-child(-n+2){border-top:0}
+    .stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line-soft)}
+  }
+
+  /* ---------- section base ---------- */
+  section{scroll-margin-top:78px}
+  .sec{padding:clamp(56px,8vw,104px) 0}
+  .sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24em);gap:clamp(16px,3vw,48px);align-items:end}
+  .sec__head h2{font-size:clamp(1.55rem,3.1vw,2.5rem);letter-spacing:-.04em}
+  .sec__head p{color:var(--ink-soft);font-size:15.5px;line-height:1.75}
+  @media(max-width:860px){.sec__head{grid-template-columns:1fr;align-items:start}}
+  .rule{height:1px;background:var(--line);margin:26px 0 0}
+
+  /* ---------- about ---------- */
+  .about__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);margin-top:34px}
+  .about__left h2{font-size:clamp(1.6rem,3vw,2.3rem)}
+  .about__name{font-size:13px;letter-spacing:.1em;color:var(--accent);font-weight:700;margin-bottom:12px;text-transform:uppercase}
+  .about__copy{margin-top:22px;color:var(--ink-soft);font-size:15.5px;line-height:1.85}
+  .about__copy strong{color:var(--ink);font-weight:700}
+  .firms{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .firms li{font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:6px 11px;background:#fffdf9}
+  .career{border-top:1px solid var(--ink)}
+  .career li{
+    display:grid;grid-template-columns:66px 1fr;gap:16px;
+    padding:17px 0;border-bottom:1px solid var(--line);
+  }
+  .career .tag{font-size:10.5px;letter-spacing:.1em;color:var(--muted);padding-top:4px;white-space:nowrap}
+  .career .tag.now{color:var(--accent);font-weight:700}
+  .career h4{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+  .career p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+  @media(max-width:940px){.about__grid{grid-template-columns:1fr}}
+
+  /* ---------- terms ---------- */
+  .terms{background:linear-gradient(180deg, rgba(255,253,249,0) 0%, rgba(255,253,249,.55) 100%)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);margin-top:40px;align-items:start}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:clamp(20px,2.2vw,28px);
+    display:flex;flex-direction:column;gap:12px;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    position:relative;overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 24px 44px -32px rgba(30,22,10,.55);border-color:#cfc4b2}
+  .card__no{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+  .card h3{font-size:clamp(1.1rem,1.7vw,1.35rem);letter-spacing:-.03em}
+  .card h3 small{display:block;font-size:11.5px;letter-spacing:.1em;color:var(--muted);font-weight:600;margin-top:6px;text-transform:uppercase}
+  .card p{font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+  .card .note{
+    margin-top:auto;font-size:12.5px;color:var(--muted);padding-top:10px;
+    border-top:1px dashed var(--line);line-height:1.6;
+  }
+  .card .note b{color:var(--ink-soft);font-weight:700}
+  .model-tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 2px}
+  .model-tags span{font-size:11.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+  .card--wide{grid-column:span 2}
+  .card--token{
+    background:linear-gradient(140deg,#eef4fd 0%, #f7fafe 60%, #fbfcff 100%);
+    border-color:#cfdcef;
+  }
+  .card--token:hover{border-color:#a9c0e2}
+  .tok{
+    margin-top:4px;display:grid;gap:10px;
+    background:rgba(255,255,255,.72);border:1px solid #d6e2f2;border-radius:14px;
+    padding:16px 18px;
+  }
+  .tok__src{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tok__src span.lbl{font-size:10.5px;letter-spacing:.14em;color:#5f7ea8;font-weight:700}
+  .tok__src b{font-size:16px;letter-spacing:-.01em}
+  .tok__arrow{font-size:11px;letter-spacing:.08em;color:#5f7ea8}
+  .tok__out{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tk{
+    font-size:15px;font-weight:700;letter-spacing:-.01em;color:#12386e;
+    background:#fff;border:1px solid #b9cfec;border-radius:10px;
+    padding:8px 14px;box-shadow:0 2px 0 #dbe6f4;
+  }
+  .tk:nth-child(2){transform:rotate(-1.5deg)}
+  .tk:nth-child(3){transform:rotate(1.2deg)}
+  .tk:nth-child(4){transform:rotate(-.6deg)}
+  .tok__meta{font-size:12px;color:#5f7ea8;line-height:1.55}
+  .card--flow{grid-column:span 3}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+  .flow i{
+    font-style:normal;font-size:13px;font-weight:700;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;
+  }
+  .flow em{font-style:normal;color:var(--muted);font-size:12px}
+  @media(max-width:940px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .card--wide,.card--flow{grid-column:span 2}
+  }
+  @media(max-width:600px){
+    .cards{grid-template-columns:1fr}
+    .card--wide,.card--flow{grid-column:span 1}
+  }
+
+  /* ---------- story ---------- */
+  .story{background:var(--night);color:var(--night-text);padding:clamp(60px,8vw,110px) 0}
+  .story .sec__head h2{color:#fbf7f0}
+  .story .sec__head p{color:#b6ac9c}
+  .story__lead{
+    margin-top:34px;max-width:46em;font-size:clamp(15.5px,1.7vw,18px);line-height:1.9;color:#ded5c7;
+  }
+  .story__lead b{color:#fff;font-weight:700;border-bottom:2px solid rgba(200,69,29,.7);padding-bottom:1px}
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);margin-top:clamp(30px,4vw,46px)}
+  .cut{margin:0}
+  .cut__frame{border-radius:14px;overflow:hidden;background:#211d17;border:1px solid #2f2a22}
+  .cut img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .cut__label{
+    display:flex;align-items:center;gap:10px;margin-bottom:12px;
+    font-size:11px;letter-spacing:.16em;color:#8d8272;font-weight:700;
+  }
+  .cut__label b{color:var(--accent);font-weight:800}
+  .cut__label i{width:22px;height:1px;background:#3a342b;font-style:normal}
+  .cut figcaption{margin-top:14px;font-size:14px;line-height:1.7;color:#cfc5b6}
+  .cut figcaption b{color:#fff;font-weight:700}
+  @media(max-width:860px){.board{grid-template-columns:1fr;max-width:520px}}
+
+  .pull{
+    margin-top:clamp(34px,4.5vw,54px);
+    border-left:2px solid var(--accent);padding:6px 0 6px 24px;
+    max-width:44em;
+  }
+  .pull p{font-size:clamp(1.15rem,2.3vw,1.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.55;color:#fbf7f0}
+  .pull span{display:block;margin-top:12px;font-size:14px;color:#b6ac9c;line-height:1.8}
+
+  /* ---------- rules ---------- */
+  .rules__list{margin-top:36px;border-top:1px solid var(--line)}
+  .rule-row{
+    display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr);gap:18px;align-items:center;
+    padding:24px 0;border-bottom:1px solid var(--line);
+  }
+  .rule-row .bad{
+    font-size:15px;color:#9d9384;line-height:1.6;text-align:right;
+  }
+  .rule-row .bad::before{content:"✕";font-size:11px;color:#c2b6a2;margin-right:7px;vertical-align:1px}
+  .rule-row .arrow{color:var(--accent);font-size:16px;text-align:center}
+  .rule-row .good{font-size:15px;line-height:1.7;color:var(--ink)}
+  .rule-row .good b{font-weight:700}
+  .rule-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .rule-tags span{font-size:11.5px;letter-spacing:.02em;color:#6c655a;background:var(--paper-2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+  @media(max-width:760px){
+    .rule-row{grid-template-columns:1fr;gap:10px}
+    .rule-row .bad{text-align:left}
+    .rule-row .arrow{text-align:left;transform:rotate(90deg);width:20px}
+  }
+
+  /* ---------- closing ---------- */
+  .closing{
+    padding:clamp(56px,8vw,96px) 0;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+    border-top:1px solid var(--line);
+  }
+  .closing__in{
+    display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(26px,4vw,60px);align-items:end;
+  }
+  .closing h2{font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:-.04em;line-height:1.35}
+  .closing h2 span{color:var(--accent)}
+  .closing p{margin-top:18px;color:var(--ink-soft);font-size:15px;max-width:34em;line-height:1.8}
+  .cta{
+    display:inline-flex;align-items:center;gap:12px;margin-top:26px;
+    background:var(--ink);color:#f8f4ec;text-decoration:none;
+    padding:14px 22px;border-radius:999px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .cta:hover{transform:translateY(-2px);background:#2a241c}
+  .cta span{font-size:16px;color:#e8a78d}
+  .closing__side{
+    border-left:1px solid var(--line);padding-left:clamp(18px,3vw,34px);
+    font-size:13.5px;color:var(--muted);line-height:1.9;
+  }
+  .closing__side b{display:block;color:var(--ink);font-size:14px;font-weight:700;margin-bottom:6px}
+  @media(max-width:860px){
+    .closing__in{grid-template-columns:1fr}
+    .closing__side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  }
+
+  footer{padding:26px 0 34px;background:var(--paper-2);border-top:1px solid var(--line)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .foot b{color:var(--ink-soft);font-weight:700}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top"><b>유혁상</b><span>AI CREATOR</span></a>
+    <nav class="nav__links" aria-label="페이지 이동">
+      <a href="#instructor">강사</a>
+      <a href="#terms">1장 · 용어</a>
+      <a href="#story">우유 스토리</a>
+      <a href="#rules">기준 세우기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">One-day class · AI로 무엇을 할 수 있는가</p>
+      <h1>
+        AI를 가르치지 않는다.<br>
+        AI로 <em>무엇을 할 수 있는지</em>를 가르친다.
+      </h1>
+
+      <div class="hero__row">
+        <div class="hero__aside">
+          <p class="lead">
+            일반 회사원과 예술가를 위한 원데이 클래스다. 도구의 이름을 외우는 시간이 아니라,
+            자기 일과 자기 창작에 AI를 붙이는 기준을 세우는 시간이다.
+          </p>
+          <ul class="chips">
+            <li><b>대상</b> · 일반 회사원 · 예술가</li>
+            <li><b>형식</b> · 원데이 클래스</li>
+          </ul>
+          <nav class="hero__index" aria-label="오늘의 순서">
+            <a href="#terms"><span>01</span><span class="t"><b>오늘의 핵심 AI 용어</b><i>여섯 개의 단어</i></span></a>
+            <a href="#story"><span>02</span><span class="t"><b>우유 한 팩</b><i>왜 정확히 요청해야 하는가</i></span></a>
+            <a href="#rules"><span>03</span><span class="t"><b>기준 세우기</b><i>모호한 요청을 정확한 요청으로</i></span></a>
+          </nav>
+        </div>
+
+        <figure class="shot">
+          <div class="shot__frame">
+            <img src="./images/instructor-campus.jpg" alt="유혁상이 삼성전자 스마트시티 2캠퍼스 표지판 앞에 서 있다.">
+          </div>
+          <figcaption>삼성전자 스마트시티 2캠퍼스<br>사내 AI 교육 출강</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="shot__frame">
+            <img src="./images/instructor-badge.jpg" alt="유혁상 이름이 적힌 삼성전기 멀티캠퍼스 출입증.">
+          </div>
+          <figcaption>삼성전기 멀티캠퍼스 출입증<br>기업 임직원 대상 강의 현장</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats" aria-label="강의 기록">
+    <div class="wrap stats__grid">
+      <div class="stat"><b>700<span class="u">h+</span></b><span>누적 강의 시간</span></div>
+      <div class="stat"><b>3,000<span class="u">+</span></b><span>누적 수강 인원</span></div>
+      <div class="stat"><b>6<span class="u">개사+</span></b><span>출강 기업</span></div>
+      <div class="stat"><b>10,000<span class="u">+</span></b><span>축제 누적 관람객</span></div>
+    </div>
+  </section>
+
+  <!-- ================= INSTRUCTOR ================= -->
+  <section class="sec" id="instructor">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">Instructor</p>
+          <h2 style="margin-top:14px;">무대에서 배운 전달력,<br>현장에서 검증한 실습</h2>
+        </div>
+        <p>임원 1:1 튜터링부터 80~100명 규모의 실습형 강의까지 진행해 왔다. 어려운 기술을 어려운 채로 전달하지 않는 것이 이 사람의 방식이다.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="about__grid">
+        <div class="about__left reveal">
+          <p class="about__name">강사 · 유혁상</p>
+          <h2>기술을 일상의 언어와<br>무대의 언어로 옮기는 사람</h2>
+          <p class="about__copy">
+            삼성전자·삼성생명·삼성화재·삼성물산·포스코 등 대기업 임직원을 대상으로
+            <strong>누적 700시간 이상</strong> 강의했다. 수강생은 <strong>3,000명을 넘는다.</strong>
+            극작가·연출가 출신으로 예술창작집단 신사임당의 부대표를 5년간 맡았고,
+            서울시 민간축제 〈술술 풀리는 A.I 축제〉를 총감독으로 3년 연속 이끌었다.
+            작사·작곡까지 AI로 제작한 뮤지컬 〈하루 이야기〉·〈긴급속보! 로봇 방전사건〉·〈100년의 우체국〉을 무대에 올렸다.
+            회사원에게는 업무의 언어로, 예술가에게는 창작의 언어로 말하는 강사다.
+          </p>
+          <ul class="firms" aria-label="출강 기업">
+            <li>삼성전자</li><li>삼성생명</li><li>삼성화재</li><li>삼성물산</li><li>S사</li><li>포스코</li>
+          </ul>
+        </div>
+
+        <ul class="career reveal">
+          <li>
+            <span class="tag now">NOW</span>
+            <div>
+              <h4>S사 AX부문 메인 강사</h4>
+              <p>임직원 대상 AI 교육 진행</p>
+            </div>
+          </li>
+          <li>
+            <span class="tag now">NOW</span>
+            <div>
+              <h4>포스코 본사 임원 AI 튜터</h4>
+              <p>임원진 대상 AI 활용 역량 강의 · CODEX · P-GPT 실습 · 프롬프트 고도화</p>
+            </div>
+          </li>
+          <li>
+            <span class="tag">현장</span>
+            <div>
+              <h4>수원 삼성전자 보직자 교육 AI 튜터</h4>
+              <p>Gemini · NotebookLM · Codex 실습</p>
+            </div>
+          </li>
+          <li>
+            <span class="tag">현장</span>
+            <div>
+              <h4>삼성금융연수원 · 삼성생명 · 삼성화재 · 삼성물산 AI 실무 강의</h4>
+              <p>Claude Code 실습 중심의 튜터링</p>
+            </div>
+          </li>
+          <li>
+            <span class="tag">2024–26</span>
+            <div>
+              <h4>〈술술 풀리는 A.I 축제〉 총감독</h4>
+              <p>서울시 민간축제 · 생성형 AI 콘텐츠와 로봇·드론쇼·VR을 결합한 하이브리드 축제</p>
+            </div>
+          </li>
+          <li>
+            <span class="tag">교육</span>
+            <div>
+              <h4>안산문화재단 · 안산 예술의전당 AI 디지털 스마트 공연 제작 지도</h4>
+              <p>AI 기술과 문화예술을 결합한 공연 제작 · 시연</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TERMS ================= -->
+  <section class="sec terms" id="terms">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">1장 · AI 용어</p>
+          <h2 style="margin-top:14px;">오늘의 핵심 AI 용어</h2>
+        </div>
+        <p>여섯 개의 단어만 알면 AI가 무엇을 하는 기계인지 설명할 수 있다. 외우는 대신, 손에 쥐는 것이 목표다.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card__no">01</p>
+          <h3>LLM<small>Large Language Model · 거대언어모델</small></h3>
+          <p>방대한 텍스트를 학습해 사람의 언어를 이해하고 생성하는 모델이다. ChatGPT·Claude·Gemini의 두뇌에 해당한다.</p>
+          <div class="model-tags"><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>NotebookLM</span></div>
+          <p class="note"><b>기억할 것</b> — 이 모델은 검색기가 아니라, 다음에 올 말을 고르는 기계다.</p>
+        </article>
+
+        <article class="card card--wide card--token reveal">
+          <p class="card__no">02</p>
+          <h3>토큰 &amp; 토크나이제이션<small>Token &amp; Tokenization</small></h3>
+          <p>AI는 문장을 단어가 아니라 토큰이라는 조각으로 읽는다. 텍스트를 그 조각으로 쪼개는 과정이 토크나이제이션이다.</p>
+          <div class="tok">
+            <div class="tok__src">
+              <span class="lbl">입력</span>
+              <b>"안녕하세요"</b>
+            </div>
+            <div class="tok__arrow">↓ 토크나이제이션</div>
+            <div class="tok__out">
+              <span class="tk">"안녕"</span>
+              <span class="tk">"하세"</span>
+              <span class="tk">"요"</span>
+              <span class="tok__meta">토큰 3개</span>
+            </div>
+            <p class="tok__meta">사람은 한 단어로 읽고, AI는 세 조각으로 읽는다. 이 조각의 수가 곧 비용이고, 곧 기억의 한계다.</p>
+          </div>
+          <p class="note"><b>기억할 것</b> — 한국어는 같은 뜻이라도 토큰을 더 많이 쓰는 경우가 많다. 길게 쓰는 것과 잘 쓰는 것은 다르다.</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="card__no">03</p>
+          <h3>컨텍스트<small>Context · 컨텍스트 윈도우</small></h3>
+          <p>AI가 한 번의 대화에서 동시에 기억하고 참고하는 작업 공간이다. 이 공간을 넘기면 앞선 지시를 잊고 엉뚱한 답을 낸다.</p>
+          <p class="note"><b>기억할 것</b> — 대화가 길어질수록 요약과 재확인이 필요한 이유가 여기에 있다.</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="card__no">04</p>
+          <h3>할루시네이션<small>Hallucination · 환각</small></h3>
+          <p>사실이 아닌 내용을 마치 진짜인 것처럼 그럴듯하게 지어내는 현상이다. 정답을 찾아오는 대신 확률상 자연스러운 다음 토큰을 잇는 구조에서 생긴다.</p>
+          <p class="note"><b>기억할 것</b> — 확인할 수 있는 일에는 반드시 확인 절차를 붙인다. 출처, 날짜, 숫자부터 본다.</p>
+        </article>
+
+        <article class="card reveal">
+          <p class="card__no">05</p>
+          <h3>프롬프트<small>Prompt</small></h3>
+          <p>AI에게 원하는 결과를 얻기 위해 입력하는 지시문이다. 역할·맥락·출력 형식을 지정할수록 결과가 정확해진다.</p>
+          <p class="note"><b>기억할 것</b> — 같은 일도 요청 방식에 따라 결과가 달라진다. 이 페이지의 마지막 장이 프롬프트에 대한 이야기다.</p>
+        </article>
+
+        <article class="card card--flow reveal">
+          <p class="card__no">06</p>
+          <h3>RAG<small>Retrieval-Augmented Generation · 검색 증강 생성</small></h3>
+          <p>학습한 기억에만 기대지 않고, 지정한 자료나 최신 문서를 먼저 검색해 근거로 삼은 뒤 답하는 방식이다. 할루시네이션을 줄이는 가장 현실적인 방법이다.</p>
+          <div class="flow">
+            <i>질문</i><em>→</em><i>자료 검색</i><em>→</em><i>근거 선택</i><em>→</em><i>답변</i>
+          </div>
+          <p class="note"><b>기억할 것</b> — 사내 문서·계약서·최신 공고를 다룰 때는 이 방식이 기본이다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow eyebrow--night">Story · 우유 한 팩</p>
+          <h2 style="margin-top:14px;color:#fbf7f0;">왜 AI에게 '정확히'<br>요청해야 하는가</h2>
+        </div>
+        <p>거창한 사례가 아니다. 마트에서 우유 한 팩을 사 온 일에서 시작한다.</p>
+      </div>
+
+      <p class="story__lead reveal">
+        여자친구에게 부탁했다. <b>"큰 우유 사다 줘."</b> 돌아온 것은 500ml, 중간 우유였다.
+        그 마트 선반에는 작은 우유와 중간 우유밖에 없었기 때문이다.
+        그 자리에서 '큰'은 500ml를 뜻했다. 같은 문장이 다른 선반에서는 1000ml를 부르고,
+        또 다른 선반에서는 200ml를 부른다. <b>형용사에는 기준이 없고, 사람마다 기준이 다르다.</b>
+      </p>
+
+      <div class="board">
+        <figure class="cut reveal">
+          <p class="cut__label"><b>CUT 01</b><i></i>선반 A</p>
+          <div class="cut__frame">
+            <img src="./images/milk-scene1.png" alt="200ml 우유 한 팩만 놓인 선반.">
+          </div>
+          <figcaption>작은 우유 하나뿐인 선반. 여기서 <b>'큰 우유'는 200ml가 된다.</b></figcaption>
+        </figure>
+
+        <figure class="cut reveal">
+          <p class="cut__label"><b>CUT 02</b><i></i>선반 B</p>
+          <div class="cut__frame">
+            <img src="./images/milk-scene2.png" alt="200ml 우유와 1000ml 우유가 나란히 놓인 선반.">
+          </div>
+          <figcaption>작은 우유와 큰 우유가 함께 있는 선반. 여기서 <b>'큰 우유'는 1000ml가 된다.</b></figcaption>
+        </figure>
+
+        <figure class="cut reveal">
+          <p class="cut__label"><b>CUT 03</b><i></i>그날의 선택</p>
+          <div class="cut__frame">
+            <img src="./images/milk-scene3.png" alt="200ml, 500ml, 1000ml 우유가 놓여 있고 중간 크기인 500ml에 빨간 원이 그려져 있다.">
+          </div>
+          <figcaption>세 크기를 나란히 두면 200·500·1000. 그가 든 것은 가운데, 500ml. <b>'큰'은 500ml로 번역되었다.</b></figcaption>
+        </figure>
+      </div>
+
+      <div class="pull reveal">
+        <p>"크다"는 기준이 아니다. 기준이 없으면 결과는 상대가 정한다.</p>
+        <span>
+          AI에게도 같은 일이 일어난다. "회의록 요약해줘"는 "큰 우유 사다 줘"와 똑같은 문장이다.
+          몇 자로, 누구에게 보여 줄, 무엇을 남길 요약인지 말하지 않았기 때문이다.
+          원하는 결과가 있다면 크기와 조건을 숫자와 문장으로 적어 주는 것이 유일한 방법이다.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RULES ================= -->
+  <section class="sec" id="rules">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">2장 · 기준 세우기</p>
+          <h2 style="margin-top:14px;">모호한 요청을 정확한 요청으로</h2>
+        </div>
+        <p>역할, 맥락, 형식, 조건. 이 네 가지를 붙이는 것만으로 결과는 눈에 띄게 달라진다.</p>
+      </div>
+
+      <div class="rules__list">
+        <div class="rule-row reveal">
+          <p class="bad">"큰 우유 사다 줘"</p>
+          <p class="arrow">→</p>
+          <p class="good"><b>"1000ml 우유 한 팩 사다 줘."</b></p>
+        </div>
+        <div class="rule-row reveal">
+          <p class="bad">"회의록 요약해줘"</p>
+          <p class="arrow">→</p>
+          <p class="good">
+            <b>"참석자 다섯 명이 읽을 회의록을 정리한다. 결정사항 세 개와 담당자·기한을 표로 만든다."</b>
+            <span class="rule-tags"><span>독자와 목적</span><span>출력 형식</span></span>
+          </p>
+        </div>
+        <div class="rule-row reveal">
+          <p class="bad">"블로그 글 써줘"</p>
+          <p class="arrow">→</p>
+          <p class="good">
+            <b>"스무 살 직장인 독자에게 보여 줄 900자 글을 쓴다. 사례 두 개를 넣고, 마지막 문단은 질문 하나로 닫는다."</b>
+            <span class="rule-tags"><span>독자</span><span>분량</span><span>구조</span></span>
+          </p>
+        </div>
+        <div class="rule-row reveal">
+          <p class="bad">"자료 조사해서 알려줘"</p>
+          <p class="arrow">→</p>
+          <p class="good">
+            <b>"2026년 이후 공개된 자료만 쓴다. 출처 링크를 문장마다 붙이고, 확인되지 않은 내용은 '미확인'으로 표시한다."</b>
+            <span class="rule-tags"><span>추측 금지 조건</span><span>출처</span></span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="closing">
+    <div class="wrap closing__in">
+      <div class="reveal">
+        <h2>도구는 계속 바뀐다.<br>바뀌지 않는 것은 <span>무엇을 만들고 싶은가</span>에 대한 질문이다.</h2>
+        <p>이 클래스는 그 질문에서 시작한다. 오늘 배운 여섯 개의 단어와 한 팩의 우유가, 각자의 자리에서 쓸 수 있는 첫 번째 기준이 된다.</p>
+        <a class="cta" href="https://ai-hyuksang.netlify.app/" target="_blank" rel="noopener">
+          이력과 강의 프로그램 보기 <span>↗</span>
+        </a>
+      </div>
+      <div class="closing__side reveal">
+        <b>원데이 클래스</b>
+        일반 회사원과 예술가를 위한 AI 입문과 실습<br>
+        개념 · 용어 · 프롬프트 · 창작 적용
+        <br><br>
+        <b>강사</b>
+        유혁상 · 극작가·연출가, AI CREATOR
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>유혁상</b> · AI CREATOR</p>
+    <p>원데이 클래스 · 회사원과 예술가를 위한 AI</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
