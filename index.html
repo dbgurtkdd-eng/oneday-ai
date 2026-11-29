@@ -8,9 +8,13 @@
 <meta property="og:title" content="AI를 가르치지 않는다. AI로 무엇을 할 수 있는지를 가르친다.">
 <meta property="og:description" content="일반 회사원과 예술가를 위한 원데이 클래스 — AI 용어, 그리고 '정확히' 요청하는 법.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#f6f3ec">
 <meta property="og:image" content="./images/instructor-campus.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315120e'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c8451d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.className += ' js';</script>
 <style>
   :root{
     --paper:#f6f3ec;
@@ -68,7 +72,12 @@
     backdrop-filter:saturate(1.4) blur(14px);
     -webkit-backdrop-filter:saturate(1.4) blur(14px);
     border-bottom:1px solid var(--line-soft);
+    transition:background .35s ease, border-color .35s ease;
   }
+  body.nav-dark .nav{background:rgba(18,16,13,.9);border-bottom-color:#2e2921}
+  body.nav-dark .brand b{color:#f7f3eb}
+  body.nav-dark .brand span{color:#9d9282}
+  body.nav-dark .nav__links a{color:#cec4b4}
   .nav__in{
     display:flex;align-items:center;justify-content:space-between;gap:24px;
     height:62px;
@@ -113,7 +122,7 @@
     border-top:1px solid var(--line);
   }
   .hero__aside{display:flex;flex-direction:column}
-  .hero__index{margin-top:auto;padding-top:26px}
+  .hero__index{margin-top:20px;padding-top:6px}
   .hero__index a{
     display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:baseline;
     padding:11px 0;border-top:1px solid var(--line-soft);
@@ -147,9 +156,10 @@
     font-size:11px;line-height:1.55;color:var(--muted);margin-top:10px;
     letter-spacing:.01em;
   }
-  @media(max-width:860px){
+  @media(max-width:1080px){
     .hero__row{grid-template-columns:1fr 1fr}
     .hero__aside{grid-column:1 / -1;margin-bottom:8px}
+    .chips{margin-top:18px}
   }
 
   /* ---------- stats ---------- */
@@ -158,7 +168,7 @@
   .stat{padding:28px 22px 26px;border-left:1px solid var(--line-soft)}
   .stat:first-child{border-left:0;padding-left:0}
   .stat b{display:block;font-size:clamp(1.6rem,3.2vw,2.5rem);letter-spacing:-.04em;font-weight:800;font-variant-numeric:tabular-nums}
-  .stat b .u{display:inline;font-size:.46em;color:var(--accent);font-weight:800;letter-spacing:-.01em;margin:0 0 0 .14em;vertical-align:.06em}
+  .stat b .u{display:inline;font-size:.46em;color:var(--muted);font-weight:700;letter-spacing:0;margin:0 0 0 .12em;vertical-align:.08em}
   .stat span{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
   @media(max-width:720px){
     .stats__grid{grid-template-columns:repeat(2,1fr)}
@@ -184,6 +194,9 @@
   .about__copy strong{color:var(--ink);font-weight:700}
   .firms{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
   .firms li{font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:6px 11px;background:#fffdf9}
+  .about__quote{margin:clamp(24px,3vw,36px) 0 0;padding-top:22px;border-top:1px solid var(--line)}
+  .about__quote p{font-size:clamp(15px,1.7vw,17px);font-weight:700;letter-spacing:-.015em;line-height:1.7;color:var(--ink)}
+  .about__quote span{display:block;margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--muted)}
   .career{border-top:1px solid var(--ink)}
   .career li{
     display:grid;grid-template-columns:66px 1fr;gap:16px;
@@ -191,7 +204,7 @@
   }
   .career .tag{font-size:10.5px;letter-spacing:.1em;color:var(--muted);padding-top:4px;white-space:nowrap}
   .career .tag.now{color:var(--accent);font-weight:700}
-  .career h4{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
+  .career h3{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
   .career p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
   @media(max-width:940px){.about__grid{grid-template-columns:1fr}}
 
@@ -289,7 +302,14 @@
   .pull span{display:block;margin-top:12px;font-size:14px;color:#b6ac9c;line-height:1.8}
 
   /* ---------- rules ---------- */
-  .rules__list{margin-top:36px;border-top:1px solid var(--line)}
+  .rules__list{margin-top:36px;border-top:1px solid var(--ink)}
+  .rule-head{
+    display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr);gap:18px;
+    padding:10px 0 9px;border-bottom:1px solid var(--line);
+    font-size:10.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;
+  }
+  .rule-head span:first-child{text-align:right}
+  @media(max-width:760px){.rule-head{display:none}}
   .rule-row{
     display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr);gap:18px;align-items:center;
     padding:24px 0;border-bottom:1px solid var(--line);
@@ -316,11 +336,16 @@
     border-top:1px solid var(--line);
   }
   .closing__in{
-    display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(26px,4vw,60px);align-items:end;
+    display:block;
   }
-  .closing h2{font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:-.04em;line-height:1.35}
+  .closing h2{font-size:clamp(1.5rem,3.1vw,2.5rem);letter-spacing:-.04em;line-height:1.38;max-width:22em}
   .closing h2 span{color:var(--accent)}
-  .closing p{margin-top:18px;color:var(--ink-soft);font-size:15px;max-width:34em;line-height:1.8}
+  .closing p{margin-top:16px;color:var(--ink-soft);font-size:15px;max-width:34em;line-height:1.8}
+  .closing__row{
+    display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,60px);
+    margin-top:clamp(26px,4vw,44px);padding-top:clamp(22px,3vw,30px);
+    border-top:1px solid var(--line);align-items:start;
+  }
   .cta{
     display:inline-flex;align-items:center;gap:12px;margin-top:26px;
     background:var(--ink);color:#f8f4ec;text-decoration:none;
@@ -335,7 +360,7 @@
   }
   .closing__side b{display:block;color:var(--ink);font-size:14px;font-weight:700;margin-bottom:6px}
   @media(max-width:860px){
-    .closing__in{grid-template-columns:1fr}
+    .closing__row{grid-template-columns:1fr}
     .closing__side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
   }
 
@@ -344,11 +369,12 @@
   .foot b{color:var(--ink-soft);font-weight:700}
 
   /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.6,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  .reveal{transition:opacity .7s ease, transform .7s cubic-bezier(.2,.6,.2,1)}
+  .js .reveal{opacity:0;transform:translateY(18px)}
+  .js .reveal.in{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .reveal{opacity:1;transform:none;transition:none}
+    .js .reveal{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
@@ -396,13 +422,13 @@
 
         <figure class="shot">
           <div class="shot__frame">
-            <img src="./images/instructor-campus.jpg" alt="유혁상이 삼성전자 스마트시티 2캠퍼스 표지판 앞에 서 있다.">
+            <img decoding="async" src="./images/instructor-campus.jpg" alt="유혁상이 삼성전자 스마트시티 2캠퍼스 표지판 앞에 서 있다.">
           </div>
           <figcaption>삼성전자 스마트시티 2캠퍼스<br>사내 AI 교육 출강</figcaption>
         </figure>
         <figure class="shot">
           <div class="shot__frame">
-            <img src="./images/instructor-badge.jpg" alt="유혁상 이름이 적힌 삼성전기 멀티캠퍼스 출입증.">
+            <img decoding="async" src="./images/instructor-badge.jpg" alt="유혁상 이름이 적힌 삼성전기 멀티캠퍼스 출입증.">
           </div>
           <figcaption>삼성전기 멀티캠퍼스 출입증<br>기업 임직원 대상 강의 현장</figcaption>
         </figure>
@@ -428,7 +454,7 @@
           <p class="eyebrow">Instructor</p>
           <h2 style="margin-top:14px;">무대에서 배운 전달력,<br>현장에서 검증한 실습</h2>
         </div>
-        <p>임원 1:1 튜터링부터 80~100명 규모의 실습형 강의까지 진행해 왔다. 어려운 기술을 어려운 채로 전달하지 않는 것이 이 사람의 방식이다.</p>
+        <p>임원 1:1 튜터링부터 80~100명 규모의 실습형 강의까지 진행해 왔다. 어려운 기술을 어려운 채로 전달하지 않는다. 그것이 이 강의의 출발점이다.</p>
       </div>
       <div class="rule"></div>
 
@@ -447,48 +473,52 @@
           <ul class="firms" aria-label="출강 기업">
             <li>삼성전자</li><li>삼성생명</li><li>삼성화재</li><li>삼성물산</li><li>S사</li><li>포스코</li>
           </ul>
+          <blockquote class="about__quote">
+            <p>“관객이 이해하지 못하면 그 공연은 실패다.”</p>
+            <span>무대에서 배운 기준이다. 어려운 기술을 어려운 채로 전달하지 않는 습관도 여기서 왔다.</span>
+          </blockquote>
         </div>
 
         <ul class="career reveal">
           <li>
             <span class="tag now">NOW</span>
             <div>
-              <h4>S사 AX부문 메인 강사</h4>
+              <h3>S사 AX부문 메인 강사</h3>
               <p>임직원 대상 AI 교육 진행</p>
             </div>
           </li>
           <li>
             <span class="tag now">NOW</span>
             <div>
-              <h4>포스코 본사 임원 AI 튜터</h4>
+              <h3>포스코 본사 임원 AI 튜터</h3>
               <p>임원진 대상 AI 활용 역량 강의 · CODEX · P-GPT 실습 · 프롬프트 고도화</p>
             </div>
           </li>
           <li>
             <span class="tag">현장</span>
             <div>
-              <h4>수원 삼성전자 보직자 교육 AI 튜터</h4>
+              <h3>수원 삼성전자 보직자 교육 AI 튜터</h3>
               <p>Gemini · NotebookLM · Codex 실습</p>
             </div>
           </li>
           <li>
             <span class="tag">현장</span>
             <div>
-              <h4>삼성금융연수원 · 삼성생명 · 삼성화재 · 삼성물산 AI 실무 강의</h4>
+              <h3>삼성금융연수원 · 삼성생명 · 삼성화재 · 삼성물산 AI 실무 강의</h3>
               <p>Claude Code 실습 중심의 튜터링</p>
             </div>
           </li>
           <li>
             <span class="tag">2024–26</span>
             <div>
-              <h4>〈술술 풀리는 A.I 축제〉 총감독</h4>
+              <h3>〈술술 풀리는 A.I 축제〉 총감독</h3>
               <p>서울시 민간축제 · 생성형 AI 콘텐츠와 로봇·드론쇼·VR을 결합한 하이브리드 축제</p>
             </div>
           </li>
           <li>
             <span class="tag">교육</span>
             <div>
-              <h4>안산문화재단 · 안산 예술의전당 AI 디지털 스마트 공연 제작 지도</h4>
+              <h3>안산문화재단 · 안산 예술의전당 AI 디지털 스마트 공연 제작 지도</h3>
               <p>AI 기술과 문화예술을 결합한 공연 제작 · 시연</p>
             </div>
           </li>
@@ -524,13 +554,13 @@
           <div class="tok">
             <div class="tok__src">
               <span class="lbl">입력</span>
-              <b>"안녕하세요"</b>
+              <b>“안녕하세요”</b>
             </div>
             <div class="tok__arrow">↓ 토크나이제이션</div>
             <div class="tok__out">
-              <span class="tk">"안녕"</span>
-              <span class="tk">"하세"</span>
-              <span class="tk">"요"</span>
+              <span class="tk">안녕</span>
+              <span class="tk">하세</span>
+              <span class="tk">요</span>
               <span class="tok__meta">토큰 3개</span>
             </div>
             <p class="tok__meta">사람은 한 단어로 읽고, AI는 세 조각으로 읽는다. 이 조각의 수가 곧 비용이고, 곧 기억의 한계다.</p>
@@ -578,15 +608,15 @@
       <div class="sec__head reveal">
         <div>
           <p class="eyebrow eyebrow--night">Story · 우유 한 팩</p>
-          <h2 style="margin-top:14px;color:#fbf7f0;">왜 AI에게 '정확히'<br>요청해야 하는가</h2>
+          <h2 style="margin-top:14px;color:#fbf7f0;">왜 AI에게 ‘정확히’<br>요청해야 하는가</h2>
         </div>
         <p>거창한 사례가 아니다. 마트에서 우유 한 팩을 사 온 일에서 시작한다.</p>
       </div>
 
       <p class="story__lead reveal">
-        여자친구에게 부탁했다. <b>"큰 우유 사다 줘."</b> 돌아온 것은 500ml, 중간 우유였다.
+        여자친구에게 부탁했다. <b>“큰 우유 사다 줘.”</b> 돌아온 것은 500ml, 중간 우유였다.
         그 마트 선반에는 작은 우유와 중간 우유밖에 없었기 때문이다.
-        그 자리에서 '큰'은 500ml를 뜻했다. 같은 문장이 다른 선반에서는 1000ml를 부르고,
+        그 선반에서 ‘큰’은 500ml를 뜻했다. 같은 문장이 다른 선반에서는 1000ml를 부르고,
         또 다른 선반에서는 200ml를 부른다. <b>형용사에는 기준이 없고, 사람마다 기준이 다르다.</b>
       </p>
 
@@ -594,32 +624,32 @@
         <figure class="cut reveal">
           <p class="cut__label"><b>CUT 01</b><i></i>선반 A</p>
           <div class="cut__frame">
-            <img src="./images/milk-scene1.png" alt="200ml 우유 한 팩만 놓인 선반.">
+            <img loading="lazy" decoding="async" src="./images/milk-scene1.png" alt="200ml 우유 한 팩만 놓인 선반.">
           </div>
-          <figcaption>작은 우유 하나뿐인 선반. 여기서 <b>'큰 우유'는 200ml가 된다.</b></figcaption>
+          <figcaption>작은 우유 하나뿐인 선반. 여기서 <b>‘큰 우유’는 200ml가 된다.</b></figcaption>
         </figure>
 
         <figure class="cut reveal">
           <p class="cut__label"><b>CUT 02</b><i></i>선반 B</p>
           <div class="cut__frame">
-            <img src="./images/milk-scene2.png" alt="200ml 우유와 1000ml 우유가 나란히 놓인 선반.">
+            <img loading="lazy" decoding="async" src="./images/milk-scene2.png" alt="200ml 우유와 1000ml 우유가 나란히 놓인 선반.">
           </div>
-          <figcaption>작은 우유와 큰 우유가 함께 있는 선반. 여기서 <b>'큰 우유'는 1000ml가 된다.</b></figcaption>
+          <figcaption>작은 우유와 큰 우유가 함께 있는 선반. 여기서 <b>‘큰 우유’는 1000ml가 된다.</b></figcaption>
         </figure>
 
         <figure class="cut reveal">
           <p class="cut__label"><b>CUT 03</b><i></i>그날의 선택</p>
           <div class="cut__frame">
-            <img src="./images/milk-scene3.png" alt="200ml, 500ml, 1000ml 우유가 놓여 있고 중간 크기인 500ml에 빨간 원이 그려져 있다.">
+            <img loading="lazy" decoding="async" src="./images/milk-scene3.png" alt="200ml, 500ml, 1000ml 우유가 놓여 있고 중간 크기인 500ml에 빨간 원이 그려져 있다.">
           </div>
-          <figcaption>세 크기를 나란히 두면 200·500·1000. 그가 든 것은 가운데, 500ml. <b>'큰'은 500ml로 번역되었다.</b></figcaption>
+          <figcaption>세 크기를 나란히 두면 200·500·1000. 그가 든 것은 가운데, 500ml. <b>‘큰’은 500ml로 번역되었다.</b></figcaption>
         </figure>
       </div>
 
       <div class="pull reveal">
-        <p>"크다"는 기준이 아니다. 기준이 없으면 결과는 상대가 정한다.</p>
+        <p>“크다”는 기준이 아니다. 기준이 없으면 결과는 상대가 정한다.</p>
         <span>
-          AI에게도 같은 일이 일어난다. "회의록 요약해줘"는 "큰 우유 사다 줘"와 똑같은 문장이다.
+          AI에게도 같은 일이 일어난다. “회의록 요약해줘”는 “큰 우유 사다 줘”와 똑같은 문장이다.
           몇 자로, 누구에게 보여 줄, 무엇을 남길 요약인지 말하지 않았기 때문이다.
           원하는 결과가 있다면 크기와 조건을 숫자와 문장으로 적어 주는 것이 유일한 방법이다.
         </span>
@@ -639,32 +669,33 @@
       </div>
 
       <div class="rules__list">
+        <div class="rule-head"><span>모호한 요청</span><span></span><span>정확한 요청</span></div>
         <div class="rule-row reveal">
-          <p class="bad">"큰 우유 사다 줘"</p>
+          <p class="bad">“큰 우유 사다 줘”</p>
           <p class="arrow">→</p>
-          <p class="good"><b>"1000ml 우유 한 팩 사다 줘."</b></p>
+          <p class="good"><b>“1000ml 우유 한 팩 사다 줘.”</b></p>
         </div>
         <div class="rule-row reveal">
-          <p class="bad">"회의록 요약해줘"</p>
+          <p class="bad">“회의록 요약해줘”</p>
           <p class="arrow">→</p>
           <p class="good">
-            <b>"참석자 다섯 명이 읽을 회의록을 정리한다. 결정사항 세 개와 담당자·기한을 표로 만든다."</b>
+            <b>“참석자 다섯 명이 읽을 회의록을 정리한다. 결정사항 세 개와 담당자·기한을 표로 만든다.”</b>
             <span class="rule-tags"><span>독자와 목적</span><span>출력 형식</span></span>
           </p>
         </div>
         <div class="rule-row reveal">
-          <p class="bad">"블로그 글 써줘"</p>
+          <p class="bad">“블로그 글 써줘”</p>
           <p class="arrow">→</p>
           <p class="good">
-            <b>"스무 살 직장인 독자에게 보여 줄 900자 글을 쓴다. 사례 두 개를 넣고, 마지막 문단은 질문 하나로 닫는다."</b>
+            <b>“스무 살 직장인 독자에게 보여 줄 900자 글을 쓴다. 사례 두 개를 넣고, 마지막 문단은 질문 하나로 닫는다.”</b>
             <span class="rule-tags"><span>독자</span><span>분량</span><span>구조</span></span>
           </p>
         </div>
         <div class="rule-row reveal">
-          <p class="bad">"자료 조사해서 알려줘"</p>
+          <p class="bad">“자료 조사해서 알려줘”</p>
           <p class="arrow">→</p>
           <p class="good">
-            <b>"2026년 이후 공개된 자료만 쓴다. 출처 링크를 문장마다 붙이고, 확인되지 않은 내용은 '미확인'으로 표시한다."</b>
+            <b>“2026년 이후 공개된 자료만 쓴다. 출처 링크를 문장마다 붙이고, 확인되지 않은 내용은 ‘미확인’으로 표시한다.”</b>
             <span class="rule-tags"><span>추측 금지 조건</span><span>출처</span></span>
           </p>
         </div>
@@ -675,20 +706,22 @@
   <!-- ================= CLOSING ================= -->
   <section class="closing">
     <div class="wrap closing__in">
-      <div class="reveal">
-        <h2>도구는 계속 바뀐다.<br>바뀌지 않는 것은 <span>무엇을 만들고 싶은가</span>에 대한 질문이다.</h2>
-        <p>이 클래스는 그 질문에서 시작한다. 오늘 배운 여섯 개의 단어와 한 팩의 우유가, 각자의 자리에서 쓸 수 있는 첫 번째 기준이 된다.</p>
-        <a class="cta" href="https://ai-hyuksang.netlify.app/" target="_blank" rel="noopener">
-          이력과 강의 프로그램 보기 <span>↗</span>
-        </a>
-      </div>
-      <div class="closing__side reveal">
-        <b>원데이 클래스</b>
-        일반 회사원과 예술가를 위한 AI 입문과 실습<br>
-        개념 · 용어 · 프롬프트 · 창작 적용
-        <br><br>
-        <b>강사</b>
-        유혁상 · 극작가·연출가, AI CREATOR
+      <h2 class="reveal">도구는 계속 바뀐다.<br>바뀌지 않는 것은<br><span>무엇을 만들고 싶은가</span>에 대한 질문이다.</h2>
+      <div class="closing__row">
+        <div class="reveal">
+          <p>이 클래스는 그 질문에서 시작한다. 오늘 배운 여섯 개의 단어와 한 팩의 우유가, 각자의 자리에서 쓸 수 있는 첫 번째 기준이 된다.</p>
+          <a class="cta" href="https://ai-hyuksang.netlify.app/" target="_blank" rel="noopener">
+            이력과 강의 프로그램 보기 <span>↗</span>
+          </a>
+        </div>
+        <div class="closing__side reveal">
+          <b>원데이 클래스</b>
+          일반 회사원과 예술가를 위한 AI 입문과 실습<br>
+          개념 · 용어 · 프롬프트 · 창작 적용
+          <br><br>
+          <b>강사</b>
+          유혁상 · 극작가·연출가, AI CREATOR
+        </div>
       </div>
     </div>
   </section>
@@ -718,6 +751,19 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(function (el) { io.observe(el); });
+
+    var story = document.querySelector('#story');
+    var nav = document.querySelector('.nav');
+    if (story && nav) {
+      var sync = function () {
+        var n = nav.getBoundingClientRect();
+        var r = story.getBoundingClientRect();
+        document.body.classList.toggle('nav-dark', r.top <= n.bottom && r.bottom >= n.bottom);
+      };
+      window.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    }
   })();
 </script>
 </body>
