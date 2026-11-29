@@ -1916,7 +1916,7 @@
               </div>
               <div class="game__foot">
                 <button class="btn btn--accent" id="tt-btn" type="button"><span class="btn__tx">시작하기</span></button>
-                <p class="game__hint" id="tt-hint">← → 이동 · ↑ 회전 · ↓ 한 칸 · Space 하드 드롭. 게임판을 한 번 누르면 키가 잡힌다. 아래 버튼은 터치·클릭용.</p>
+                <p class="game__hint" id="tt-hint">← → 이동 · ↑ 회전 · ↓ 내리기 · Space 하드 드롭. 게임판을 한 번 누르면 키보드로 조작된다. 아래 버튼은 터치·클릭용.</p>
               </div>
               <p class="sr-only" id="tt-status" aria-live="polite"></p>
             </div>
@@ -2653,7 +2653,7 @@
       updateHUD();
       hideVeil();
       setBtn('일시정지');
-      if (hint) hint.textContent = '← → 이동 · ↑ 회전 · ↓ 한 칸 · Space 하드 드롭. 게임판을 한 번 누르면 키가 잡힌다.';
+      if (hint) hint.textContent = '← → 이동 · ↑ 회전 · ↓ 내리기 · Space 하드 드롭. 게임판을 한 번 누르면 키보드로 조작된다.';
       spawn();
       renderBoard();
       announce('테트리스를 시작했다. 방향키로 블록을 움직인다.');
